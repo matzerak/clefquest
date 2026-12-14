@@ -7,7 +7,7 @@ Clef Quest ist ein Spiel zum Notenlesen. Zaubernoten fliegen über die Notenzeil
 ![Die Noten fliegen von rechts nach links auf das Burgtor zu. Unten ist die Klaviatur.](bilder/spiel.jpg)
 
 1. Die Noten kommen von rechts und fliegen nach links zum Tor.
-2. Tippe auf der Klaviatur die passende Taste. Welche Oktave du nimmst, ist egal. Am Anfang stehen die Tonnamen auf den Tasten. Ab Level 10 spielst du ohne Beschriftung. Du kannst sie in den Einstellungen wieder einschalten, dann bleibt sie 5 Spiele lang an.
+2. Tippe auf der Klaviatur die passende Taste. Welche Oktave du nimmst, ist egal. Auf dem Handy zeigt die Klaviatur nur eine Oktave von c bis h, dafür mit großen Tasten. Am Anfang stehen die Tonnamen auf den Tasten. Ab Level 10 spielst du ohne Beschriftung. Du kannst sie in den Einstellungen wieder einschalten, dann bleibt sie 5 Spiele lang an.
 3. Richtig benannt, zerplatzt die Note und du bekommst Punkte.
 4. Tippst du falsch, ist die Eingabe kurz gesperrt. Die Note fliegt weiter, du kannst es noch einmal versuchen.
 5. Erreicht eine Note das Tor, bekommt es einen Riss und du verlierst ein Leben. Du hast 3 Leben pro Level.
@@ -86,6 +86,8 @@ Unter **News! › Dein Fortschritt** findest du dein Abenteuer-Logbuch:
 - **Deine Trophäen:** besondere Erfolge, die du freischalten kannst.
 
 ## Gut zu wissen
+
+- **Auf dem Handy** kannst du quer oder hochkant spielen. Die Klaviatur hat dort eine Oktave mit großen Tasten. Am meisten Platz hast du, wenn du Clef Quest über Teilen › „Zum Home-Bildschirm“ wie eine App öffnest.
 
 - Die **Bestenliste** zeigt deine zehn besten Level-Ergebnisse, getrennt nach Klaviatur und Tonnamen, mit und ohne Beat-Modus.
 - Dein Fortschritt bleibt in diesem Browser auf diesem Gerät. Du brauchst kein Konto.

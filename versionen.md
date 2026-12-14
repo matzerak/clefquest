@@ -5,6 +5,7 @@ Hier steht, was sich von Version zu Version geändert hat, die neueste oben. Jed
 ## Versionen
 
 ### 0.1.15 (14.12.2026)
+- Tablet und Rechner: Die Klaviatur ist wieder wie vor 0.1.14, mit 11 weißen Tasten von a bis d, auch in der Vorschaukarte. Die eine Oktave (c bis h) mit großen Tasten gibt es nur noch auf dem Handy, hochkant und quer.
 - Startbildschirm auf dem Handy quer: Alles passt ohne Scrollen auf eine Seite, auch wenn die Safari-Leisten sichtbar sind. Die fünf Knöpfe stehen in einer Reihe, die Zeile mit Name, Version und GitHub-Link ist hier ausgeblendet (auf Tablet, Rechner und Handy hochkant bleibt sie). Der Titel wurde bisher oben abgeschnitten, weil die Ränder neben Kamera und Notch die Knöpfe in zwei Reihen gedrängt hatten.
 
 ### 0.1.14 (14.12.2026)
@@ -112,7 +113,7 @@ Zum Ausprobieren auf dem Mac reicht ein Doppelklick auf `index.html`. Für iPad 
 cd "/Users/matthiaskrebs/Library/Mobile Documents/com~apple~CloudDocs/#claude-workspace/Notenlesespiel" && python3 -m http.server 8000
 ```
 
-Auf dem iPad dann in Safari `http://<IP des Macs>:8000/app15/` öffnen. Ältere Versionen liegen daneben, durchnummeriert nach Build (`/app/` ist 0.1.1, `/app2/` ist 0.1.2 usw.), so lassen sich Versionen vergleichen. Die Offline-Funktion (Service Worker) greift nur über `https://` oder `http://localhost`.
+Auf dem iPad dann in Safari `http://<IP des Macs>:8000/app15/` öffnen. Ältere Versionen liegen daneben, durchnummeriert nach Build (`/app/` ist 0.1.1, `/app2/` ist 0.1.2 usw.), so lassen sich Versionen vergleichen. Die Offline-Funktion (Service Worker) greift nur über `https://` oder `http://localhost`. Ihr Zwischenspeicher trägt neben der Version eine Kennung des Inhalts. Ändern sich Dateien innerhalb derselben Version, lädt die App sie beim nächsten Öffnen neu.
 
 ### Spielparameter
 
