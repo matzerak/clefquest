@@ -1,7 +1,7 @@
-/* Clef Quest 0.1.11 – Service Worker: macht die App offline verfügbar.
+/* Clef Quest 0.1.15 – Service Worker: macht die App offline verfügbar.
    Jeder Versionsordner hat seinen eigenen Cache; alte Caches desselben Ordners werden gelöscht. */
 const PREFIX = 'clefquest:' + self.registration.scope;
-const CACHE = PREFIX + ':0.1.11';
+const CACHE = PREFIX + ':0.1.15';
 const SHELL = ['./', 'index.html', 'settings.md', 'news.md', 'kurzerklärt.md', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'bilder/beat-modus.jpg', 'bilder/bonusnoten.jpg', 'bilder/einzaehlen.jpg', 'bilder/levelkarte.jpg', 'bilder/spiel.jpg', 'bilder/tonnamen.jpg', 'bilder/training.jpg', 'bilder/vorschau.jpg'];
 
 self.addEventListener('install', e => {

@@ -2,6 +2,12 @@
 
 Hier steht, was sich in Clef Quest verändert hat. Die neuesten Änderungen stehen oben.
 
+## Version 0.1.15 · 14.12.2026
+
+- **Hochformat auf dem Handy:** Halte dein Handy, wie du willst. Hochkant bekommst du größere Noten und eine Klaviatur mit einer Oktave und großen Tasten.
+- **Querformat auf dem Handy:** Pause, Leben und Punkte stehen jetzt links an der Seite. So wird die Notenzeile größer.
+- **Tipp fürs iPhone:** Tippe in Safari auf Teilen › „Zum Home-Bildschirm“. Dann spielst du Clef Quest ohne Browserleisten.
+
 ## Version 0.1.11 · 14.12.2026
 
 - **Sonnengipfel:** Die Welt in G-Dur und e-Moll hat einen neuen Namen. Deine Sterne und Level bleiben erhalten.

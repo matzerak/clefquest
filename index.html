@@ -26,6 +26,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clef Quest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -41,6 +43,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;background:linear-gradient(var(--sky),var(--sky2) 70%,var(--deep));padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 .screen.on{display:flex}
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:640px){.screen.on:not(#s-game):not(#s-start){display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.screen:not(#s-game) .scroll{overflow:visible}.screen:not(#s-game) .bar{padding-top:8px;padding-bottom:8px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;border:2px solid var(--spell);background:var(--spell);color:var(--spellk);font-weight:800;font-size:17px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(169,199,194,.55)}
 .btn.ink{background:var(--nink);border-color:var(--nink);color:var(--parch)}
@@ -69,7 +72,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 #demo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .credit{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));margin:0;font-size:13px;color:var(--mute)}
 .credit a{color:var(--spell);font-weight:700}
-@media (max-height:520px){#s-start{gap:8px;padding-top:10px;padding-bottom:34px}#s-start h1{font-size:44px}#s-start header p{display:none}#demowrap{min-height:100px}#s-start .small{margin-top:4px}.credit{font-size:12px;bottom:max(8px,env(safe-area-inset-bottom,0px))}}
+@media (max-height:520px){#s-start{gap:8px;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}#s-start h1{font-size:42px}#s-start header p{display:none}#demowrap{min-height:90px}.credit{display:none}#s-start .menu{flex-wrap:nowrap;gap:8px;padding:0 12px}#s-start .menu .btn{min-width:0;flex:0 1 auto;min-height:44px;padding:8px 16px;font-size:16px;white-space:nowrap}#s-start .small{margin:6px 12px 0;font-size:13px}}
+@media (max-height:360px){#demowrap{min-height:72px}}
 .menu{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
 .menu .btn{min-width:150px}
 #s-start .small{text-align:center;margin:10px 16px 0}
@@ -90,7 +94,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
     </div>
     <p class="small">Du spielst als Gast. Dein Fortschritt bleibt in diesem Browser auf diesem Gerät.</p>
   </div>
-  <p class="credit">Matthias Krebs - 0.1.11 - 14.12.2026 - <a href="https://github.com/matzerak/clefquest" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="credit">Matthias Krebs - 0.1.15 - 14.12.2026 - <a href="https://github.com/matzerak/clefquest" target="_blank" rel="noopener">GitHub</a></p>
 </section>
 
 <style>
@@ -102,6 +106,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 .tab.on span{color:var(--nmute)}
 .tab.locked{opacity:.6}
 .clefs{display:flex;gap:8px;flex-wrap:wrap;padding:0 max(16px,3vw) 10px}
+.mclefs{max-width:1240px;margin:16px auto 0;padding:0;justify-content:center}
 .chip{border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;border:2px solid rgba(169,199,194,.35);color:var(--mute)}
 .chip.on{background:var(--spell);border-color:var(--spell);color:var(--spellk)}
 #mapbody{flex:1;padding:0 max(16px,3vw) 24px}
@@ -123,14 +128,14 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 </style>
 <section id="s-map" class="screen" aria-label="Levelkarte">
   <div class="bar"><button class="iconbtn" data-go="s-start" aria-label="Zurück zum Start">‹</button><h1>Levelkarte</h1></div>
-  <div class="clefs" id="clefs"></div>
   <div class="tabs" id="wtabs" role="tablist"></div>
   <div id="mapbody" class="scroll"></div>
 </section>
 
 <style>
 #s-intro .scroll{flex:1;padding:0 max(16px,3vw) 24px}
-@media (max-height:520px){#s-intro .scroll{padding-bottom:0}#introstaff{height:120px}#s-intro .card{gap:8px;padding:14px 18px}#s-intro h2{font-size:24px}#s-intro .row{position:sticky;bottom:0;z-index:2;background:var(--parch);margin:0 -18px -14px;padding:10px 18px 12px;border-radius:0 0 18px 18px;box-shadow:0 -8px 12px rgba(42,32,23,.10)}}
+@media (max-height:640px),(max-width:600px){#s-intro .card{padding:14px 18px 86px}#b-go{position:fixed;right:max(16px,calc(env(safe-area-inset-right,0px) + 10px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 4px));z-index:6;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(243,228,194,.92)}}
+@media (max-height:520px){#introstaff{height:120px}#s-intro .card{gap:8px}#s-intro h2{font-size:24px}}
 #s-intro .card{max-width:900px;margin:0 auto;display:grid;gap:10px}
 #introstaff{width:100%;height:170px;display:block;border-radius:12px}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
@@ -168,6 +173,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 #input{position:absolute;left:0;top:450px;width:1280px;height:270px;padding:16px 28px 20px;background:linear-gradient(#3b4a4e,#2a3639);border-top:3px solid #1c2628;transition:opacity .15s}
 #stage .key{font-size:26px;padding-bottom:16px}#stage .key.black{font-size:17px;padding-bottom:10px}#stage .tn .nm{font-size:60px}#stage .tn .hint{font-size:16px}#stage .tn .ar{font-size:17px}
 #input.lock{opacity:.45}
+#stage.portrait #input{padding:18px 22px 26px}
+#stage.portrait .key{font-size:34px;padding-bottom:22px}#stage.portrait .key.black{font-size:22px;padding-bottom:14px}
+/* Handy quer: Anzeige als schmale Spalte links, damit die Bühne die volle Höhe bekommt */
+@media (max-height:500px) and (min-aspect-ratio:7/4){#s-game.on{flex-direction:row}#s-game .hud{flex-direction:column;align-items:stretch;justify-content:center;gap:10px;width:132px;flex:none;padding:8px 10px;border-bottom:0;border-right:2px solid rgba(127,240,210,.15)}
+  #s-game .hud .iconbtn{align-self:center}#s-game .hud .lives{justify-content:center;font-size:20px}#s-game .hud .grow{flex:none;text-align:center}#s-game .hud .stat{text-align:center;font-size:17px}#s-game .hud .slowchip{align-self:center}}
 </style>
 <section id="s-game" class="screen" aria-label="Spiel">
   <div class="hud">
@@ -206,6 +216,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;margin:0}
 #s-result .scroll{flex:1;padding:0 max(16px,3vw) 24px}
 #s-result .card{max-width:900px;margin:0 auto;display:grid;gap:16px}
 .stars{display:flex;gap:10px;font-size:clamp(44px,8vw,70px);color:#c9b48a}
+#r-stars{font-size:clamp(28px,4vw,40px);gap:6px}@media (max-height:500px){#r-stars{font-size:28px}}
 .stars .on{color:var(--gold)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .num{background:rgba(42,32,23,.07);border-radius:12px;padding:10px 14px}
@@ -237,7 +248,7 @@ select{min-height:44px;border-radius:10px;border:2px solid rgba(42,32,23,.35);ba
 .seg label{display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(42,32,23,.35);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700;min-height:44px}
 .seg input{accent-color:var(--nink);width:18px;height:18px}
 .check{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--nink)}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--nink)}
 .errtags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .errtags span{background:var(--nink);color:var(--parch);border-radius:8px;padding:3px 10px;font-weight:800}
 table{width:100%;border-collapse:collapse}
@@ -252,11 +263,12 @@ th{font-size:14px;color:var(--nmute)}
 .bitem input{width:22px;height:22px;accent-color:var(--nink)}
 .cnt{animation:cntpop 1s ease-out forwards}@keyframes cntpop{0%{transform:scale(1.35);opacity:0}12%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.92);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cnt{animation:none}}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);width:max-content;max-width:min(560px,92vw);background:var(--parch);color:var(--nink);border-radius:14px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.35;box-shadow:0 8px 0 rgba(0,0,0,.25);z-index:80;transition:transform .35s ease;pointer-events:none}#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,calc(-100% - 40px));opacity:0;visibility:hidden;width:max-content;max-width:min(560px,92vw);background:var(--parch);color:var(--nink);border-radius:14px;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.35;box-shadow:0 8px 0 rgba(0,0,0,.25);z-index:80;transition:transform .35s ease,opacity .35s ease,visibility 0s linear .35s;pointer-events:none}#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s ease,opacity .35s ease,visibility 0s}
 .slowchip{background:var(--time);color:#1d1440;border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px}
 .seqwrap{overflow-x:auto;padding-bottom:4px}
 #seq{display:grid;grid-template-columns:118px repeat(16,minmax(30px,1fr));gap:4px;min-width:660px}
-.seq-l{font-weight:800;font-size:15px;align-self:center}
+@media (max-width:960px){#seq{grid-template-columns:max-content repeat(16,minmax(22px,1fr));gap:3px;min-width:500px}.seq-l{font-size:13px;padding-right:4px}.seq-h{font-size:11.5px}.stp{height:32px;border-radius:6px}}
+.seq-l{font-weight:800;font-size:15px;align-self:stretch;display:flex;align-items:center;position:sticky;left:0;z-index:1;background:var(--parch)}
 .seq-h{text-align:center;font-size:13px;font-weight:800;color:var(--nmute)}
 .stp{height:40px;border-radius:8px;border:2px solid rgba(42,32,23,.28);background:#fbf3df;cursor:pointer;padding:0}
 .stp.beat{background:#ecdcb4}
@@ -333,7 +345,7 @@ th{font-size:14px;color:var(--nmute)}
         <p style="margin:0">Fortschritt, Bestenliste und Fehlerstatistik liegen nur in diesem Browser. Es wird nichts an einen Server geschickt.</p>
         <button class="btn inkghost" id="b-reset">Fortschritt löschen</button>
         <p class="small" style="margin:0" id="o-psrc"></p>
-        <p class="small" style="margin:0">Clef Quest 0.1.11 vom 14.12.2026, Ausbaustufe 1 (Gastmodus). Notensatz-Glyphen aus der Schrift Bravura von Steinberg Media Technologies, lizenziert unter der SIL Open Font License 1.1.</p>
+        <p class="small" style="margin:0">Clef Quest 0.1.15 vom 14.12.2026, Ausbaustufe 1 (Gastmodus). Notensatz-Glyphen aus der Schrift Bravura von Steinberg Media Technologies, lizenziert unter der SIL Open Font License 1.1.</p>
       </div>
     </div>
   </div>
@@ -433,7 +445,7 @@ th{font-size:14px;color:var(--nmute)}
 </section>
 
 <div class="dlg" id="d-pause" role="dialog" aria-modal="true" aria-label="Pause">
-  <div class="card"><h2>Pause</h2><div class="row"><button class="btn ink" id="b-resume">Weiterspielen</button><button class="btn inkghost" id="b-restart">Neu starten</button><button class="btn inkghost" id="b-quit">Beenden</button></div><div class="row"><button class="btn inkghost" id="b-sound">Ton neu starten</button></div></div>
+  <div class="card"><h2>Pause</h2><div class="row"><button class="btn ink" id="b-resume">Weiterspielen</button><button class="btn inkghost" id="b-restart">Neu starten</button><button class="btn inkghost" id="b-quit">Beenden</button></div><div class="row"><button class="btn inkghost" id="b-sound">Ton neu starten</button><button class="btn inkghost" id="b-full" hidden>Vollbild</button></div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="dlg" id="d-gesture" role="dialog" aria-modal="true" aria-label="Vorzeichen eingeben">
@@ -641,7 +653,7 @@ Staff.prototype.y=function(d){return this.yMid-(d-6)*this.s/2};
 Staff.prototype.draw=function(world,big){
   if(world)this.world=world;if(big!==undefined)this.big=big;
   const r=this.svg.getBoundingClientRect(),W=this.opt.W||Math.max(280,r.width),H=this.opt.H||Math.max(110,r.height);
-  const big2=this.big,lo=this.opt.low||-4.4;const s=this.opt.fixedS?clamp(Math.min(H/((15.4-lo)/2+.8),W/30,this.opt.fit?W/this.opt.fit:99),6,20):clamp(Math.min(H/(big2?11:13.5),W/(big2?19:27)),big2?15:10,big2?42:30);
+  const big2=this.big,lo=this.opt.low||-4.4;const s=this.opt.fixedS?clamp(Math.min(H/((15.4-lo)/2+.8),W/30,this.opt.fit?W/this.opt.fit:99),6,20):clamp(Math.min(H/(big2?11:13.5),W/(big2?19:(this.opt.wdiv||27))),big2?15:10,big2?42:(this.opt.smax||30));
   Object.assign(this,{W,H,s,sc:s/250});this.yMid=H/2+((15.4+lo)/2-6)*s/2;
   const nSig=this.world.sig.length;this.gateW=s*(5.9+1.1*nSig);this.gateX=this.gateW;this.spawnX=W+s*1.6;
   const svg=this.svg;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
@@ -759,14 +771,14 @@ Staff.prototype.fxMiss=function(n){const g=el('g',null,this.gFx),s=this.s,x=this
 const WHITE=[0,2,4,5,7,9,11],KBW=[9,11,0,2,4,5,7,9,11,0,2];
 function keyLabel(pc,w,L){const ov=L&&L.spellOv&&L.spellOv[pc];if(ov)return ov;const wi=WHITE.indexOf(pc);return wi>=0?LET[wi]:w.spell[pc]}
 function buildKeys(box,o){
-  box.innerHTML='';const k=document.createElement('div');k.className='kbd';box.appendChild(k);const keys={},nw=KBW.length;
+  box.innerHTML='';const k=document.createElement('div');k.className='kbd';box.appendChild(k);const keys={},KB=o.oct===false?KBW:WHITE,nw=KB.length;
   const mkKey=(pc,black,idx)=>{const b=document.createElement('button');b.className='key'+(black?' black':'');b.dataset.pc=pc;const lab=keyLabel(pc,o.world,o.level);b.setAttribute('aria-label',lab);
-    if(black){b.style.left=`calc(${(idx+1)/nw*100}% - (100% / ${nw} * .31))`;b.style.width=`calc(100% / ${nw} * .62)`}
+    if(black){b.style.left=`calc(${(idx+1)/nw*100}% - (100% / ${nw} * ${nw<9?.28:.31}))`;b.style.width=`calc(100% / ${nw} * ${nw<9?.56:.62})`}
     b.innerHTML=(o.dots&&o.dots.has(pc)?'<i class="dot"></i>':'')+(o.labels?`<span>${lab}</span>`:'');
     if(o.press){b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');setTimeout(()=>b.classList.remove('down'),120);o.press({pc},b)});b.addEventListener('click',e=>{if(e.detail===0)o.press({pc},b)})}
     else b.tabIndex=-1;
     k.appendChild(b);(keys[pc]||(keys[pc]=[])).push(b)};
-  KBW.forEach((pc,i)=>mkKey(pc,false,i));KBW.forEach((pc,i)=>{if(i<nw-1&&(KBW[i+1]-pc+12)%12===2)mkKey((pc+1)%12,true,i)});
+  KB.forEach((pc,i)=>mkKey(pc,false,i));KB.forEach((pc,i)=>{if(i<nw-1&&(KB[i+1]-pc+12)%12===2)mkKey((pc+1)%12,true,i)});
   return{reveal(n){(keys[pcOf(n.l,n.a)]||[]).forEach(b=>{b.classList.add('reveal');setTimeout(()=>b.classList.remove('reveal'),C.missMs)})}};
 }
 function buildNames(box,o){
@@ -790,7 +802,7 @@ function buildNames(box,o){
 
 /* ---------- Bildschirme ---------- */
 let cur='s-start';
-function show(id){cur=id;$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));if(id==='s-start')demo.start();else demo.stop();
+function show(id){cur=id;$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));if(id==='s-intro'||id==='s-result')$('#'+id).scrollTop=0;if(id==='s-start')demo.start();else demo.stop();
   if(id==='s-map')renderMap();if(id==='s-train')renderTrain();if(id==='s-set')renderSet();if(id==='s-scores')renderScores();if(id==='s-news')renderNews();
   if(id!=='s-game'){AU.musicStop();$('#d-rotate').classList.remove('on')}if(id!=='s-set')SEQ.stop()}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
@@ -799,6 +811,13 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AU.c)AU.lastCT=-1;return}if(AU.c&&AU.c.state!=='running')AU.hurt=true;AU.wake()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&AU.c)AU.hurt=true;AU.wake()});
 setInterval(()=>AU.check(),1500);
+const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const standalone=()=>!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+function goFull(on){try{if(on){const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){const pr=f.call(e,{navigationUI:'hide'});if(pr&&pr.catch)pr.catch(()=>{})}}else{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFull()){const pr=f.call(document);if(pr&&pr.catch)pr.catch(()=>{})}}}catch(e){}}
+// Auf dem Handy beim Spielstart ins Vollbild, wo der Browser das kann (Android, iPad, Rechner); auf dem iPhone geht das nur über den Home-Bildschirm
+function maybeFull(){if(isPhone()&&FSOK&&!standalone()&&!isFull())goFull(true)}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{const b=$('#b-full');if(b)b.textContent=isFull()?'Vollbild beenden':'Vollbild';if(cur==='s-game')setTimeout(()=>{if(applyLayout())relayoutGame();fit()},150)}));
 function soundRestart(){AU.restart();setTimeout(()=>{AU.piano(72,.8);toast(AU.c&&AU.c.state==='running'?'Der Ton ist neu gestartet.':'Tippe einmal irgendwo hin, dann ist der Ton wieder da.')},80)}
 
 /* Startbild: ein paar Noten fliegen ruhig aufs Tor zu */
@@ -820,7 +839,7 @@ $('#b-set').addEventListener('click',()=>show('s-set'));
 
 /* Levelkarte */
 function renderMap(){
-  $('#clefs').innerHTML=`<span class="chip on">Violinschlüssel</span><span class="chip" title="folgt in Ausbaustufe 2">Bassschlüssel · folgt</span><span class="chip" title="folgt in Ausbaustufe 3">Klaviersystem · folgt</span>`;
+  const clefs=`<span class="chip on">Violinschlüssel</span><span class="chip" title="folgt in Ausbaustufe 2">Bassschlüssel · folgt</span><span class="chip" title="folgt in Ausbaustufe 3">Klaviersystem · folgt</span>`;
   $('#wtabs').innerHTML=WD.map(w=>{const open=worldOpen(w),stars=worldStars(w),need=w.wi?C.worldStars-worldStars(WD[w.wi-1]):0;
     return`<button class="tab${S.ui.world===w.wi?' on':''}${open?'':' locked'}" role="tab" aria-selected="${S.ui.world===w.wi}" data-w="${w.wi}"><b>${w.name}</b><span>${w.keys} · ${open?`${stars} von ${w.flat.length*3} ★`:`öffnet bei ${C.worldStars} ★ ${WD[w.wi-1].loc}, noch ${need}`}</span></button>`}).join('');
   $$('#wtabs .tab').forEach(b=>b.addEventListener('click',()=>{S.ui.world=+b.dataset.w;save();renderMap()}));
@@ -834,7 +853,7 @@ function renderMap(){
     A.levels.forEach(L=>{const s=st(L.id).s,o=levelOpen(L);
       h+=`<button class="node${s?' done':''}${o?'':' lock'}${L===nx&&o?' next':''}" data-id="${L.id}" aria-label="Level ${L.n+1}, ${o?`${s} Sterne`:'gesperrt'}"><b>${L.n+1}</b><span class="st">${o?starsHtml(s):LOCK}</span></button>`});
     h+=`</div></div>`});
-  h+=`</div>`;$('#mapbody').innerHTML=h;
+  h+=`</div><div class="clefs mclefs" aria-label="Notenschlüssel">${clefs}</div>`;$('#mapbody').innerHTML=h;
   $$('#mapbody .node').forEach(b=>b.addEventListener('click',()=>{const L=BYID[b.dataset.id];if(levelOpen(L))openIntro(L)}));
 }
 function toneSet(L){return L.tones.map(t=>({l:t.l,o:t.o}))}
@@ -844,6 +863,7 @@ let introL=null;
 function levelPcs(L,w){const pcs=new Set(),ls=new Set();L.tones.forEach(t=>{const a=L.fixed?t.a||0:sigA(w,t.l);pcs.add(pcOf(t.l,a));ls.add(t.l);if(L.minor&&t.l===w.lead.l)pcs.add(pcOf(t.l,w.lead.a));if(L.nat&&w.nat&&t.l===w.nat.l)pcs.add(pcOf(t.l,0))});return{pcs,ls}}
 function openIntro(L){
   introL=L;const w=worldOf(L);show('s-intro');const lm=autoLabels(L);if(lm)toast(lm);
+  else if(isPhone()&&!FSOK&&!standalone()&&!S.flags.homeHint){S.flags.homeHint=true;save();toast('Tipp: Teilen › „Zum Home-Bildschirm“. Dann spielst du ohne Browserleisten und siehst mehr.')}
   $('#in-title').textContent=L.kind==='train'?L.label:`${w.name} · ${levelTitle(L)}`;
   $('#in-head').textContent=L.kind==='train'?L.label:levelHead(L);
   let txt='';
@@ -876,7 +896,24 @@ function openIntro(L){
 $('#b-intro-back').addEventListener('click',()=>show(introL&&introL.kind==='train'?'s-train':'s-map'));
 
 /* ---------- Spiel ---------- */
-const ST=new Staff($('#scene'),{W:1280,H:450}),STW=1280,STH=720;
+const ST=new Staff($('#scene'),{W:1280,H:450});let STW=1280,STH=720,PORT=false;
+// Handy = kürzere Bildschirmseite unter 600 px. Im Hochformat bekommt es eine eigene Bühne mit einer großen Oktave.
+const isPhone=()=>Math.min(screen.width||innerWidth,screen.height||innerHeight)<600;
+const portraitPhone=()=>innerHeight>innerWidth&&isPhone();
+let LAYKEY='';
+function applyLayout(){PORT=portraitPhone();const st=$('#stage');st.classList.toggle('portrait',PORT);const short=!PORT&&innerHeight<=500;let sh,ih;
+  if(PORT){STW=760;sh=400;ih=440}
+  else if(short){sh=400;ih=230;const r=$('#wrap').getBoundingClientRect(),a=r.width&&r.height?r.width/r.height:16/9;STW=Math.round(clamp((sh+ih)*a,1280,2000))}
+  else{STW=1280;sh=450;ih=270}
+  STH=sh+ih;st.style.width=STW+'px';st.style.height=STH+'px';const sc=$('#scene');sc.style.width=STW+'px';sc.style.height=sh+'px';
+  const ip=$('#input');ip.style.top=sh+'px';ip.style.width=STW+'px';ip.style.height=ih+'px';
+  ST.opt.W=STW;ST.opt.H=sh;ST.opt.wdiv=PORT?32:27;ST.opt.smax=30;const key=`${STW}x${STH}`,ch=key!==LAYKEY;LAYKEY=key;return ch}
+// Während eines Levels gedreht: Notenzeile, Zonen, Noten und Eingabe im neuen Format neu aufbauen, das Spiel läuft weiter
+function relayoutGame(){if(!G||G.stopped)return;ST.draw(G.w,S.set.big);const q=G.timing?P.viertel_pro_flug_takt:P.viertel_pro_flug;if(G.timing)ST.drawZones((ST.spawnX-ST.gateX)/q);
+  G.speed=(ST.spawnX-ST.gateX)/G.ct;G.tol=ST.tol;
+  for(const n of G.notes){if(n.st!=='fly')continue;n.el=ST.noteEl(n,{trail:true});n.x=ST.spawnX-(G.gt-n.t0)*G.speed;n.el.setAttribute('transform',`translate(${n.x.toFixed(1)},0)`);ST.gNotes.appendChild(n.el)}
+  ST.setProgress(worldShare(G.L));ST.setDamage(dmgLv());
+  UI=G.mode==='k'?buildKeys($('#input'),{world:G.w,level:G.L,labels:S.set.labels,press:G.press}):buildNames($('#input'),{press:G.press})}
 function fit(){const r=$('#wrap').getBoundingClientRect();if(!r.width||!r.height)return;const k=Math.min(r.width/STW,r.height/STH);$('#stage').style.transform=`translate(${((r.width-STW*k)/2).toFixed(1)}px,${((r.height-STH*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`}
 let G=null,UI=null,raf=0;
 // Ab Level 10 ohne Tastenbeschriftung; wer sie wieder einschaltet, hat sie 5 Spiele lang
@@ -892,12 +929,12 @@ function startLevel(L){
   if(S.set.mode==='t'&&hasAcc(L)&&!S.flags.gesture){openGesture(()=>startLevel(L));return}
   {const lm=autoLabels(L);if(lm)toast(lm)}countLabelGame();
   AU.init();const w=worldOf(L);
-  show('s-game');fit();ST.draw(w,S.set.big);
+  maybeFull();show('s-game');applyLayout();fit();ST.draw(w,S.set.big);
   const timing=!!S.set.timing,bpm=bpmOf(L)/(L.half?2:1),beat=60*RF()/bpm,quarters=timing?P.viertel_pro_flug_takt:P.viertel_pro_flug,ct=beat*quarters;
   if(timing)ST.drawZones((ST.spawnX-ST.gateX)/quarters);
   G={L,w,mode:S.set.mode,key:mkey(),timing,beatJ:0,tol:ST.tol,zoneHits:0,notes:[],spawned:0,count:noteCount(L),gt:0,next:timing?P.einzaehler_schlaege*beat/RF():.4,chain:false,beatHits:0,speed:(ST.spawnX-ST.gateX)/ct,beat,bpm,halfRatio:L.kind==='train'?.3:[P.halbe_anteil_tempo1,P.halbe_anteil_tempo2,P.halbe_anteil_tempo3][L.tempo||0]/100,
-    lives:C.lives,lost:0,score:0,bonus:0,hits:0,wrongs:0,miss:0,serie:0,best:0,pauseUntil:0,slowUntil:0,slowEnd:0,slowF:C.slow,cnt:null,lockUntil:0,run:true,ending:false,last:0,conf:{},missed:{},hasLives:!L.noLives,prevT:[],uid:0};
-  const press=(ans,btn)=>answer(ans,btn);
+    ct,lives:C.lives,lost:0,score:0,bonus:0,hits:0,wrongs:0,miss:0,serie:0,best:0,pauseUntil:0,slowUntil:0,slowEnd:0,slowF:C.slow,cnt:null,lockUntil:0,run:true,ending:false,last:0,conf:{},missed:{},hasLives:!L.noLives,prevT:[],uid:0};
+  const press=(ans,btn)=>answer(ans,btn);G.press=press;
   UI=G.mode==='k'?buildKeys($('#input'),{world:w,level:L,labels:S.set.labels,press}):buildNames($('#input'),{press});
   hud();ST.setProgress(worldShare(L));ST.setDamage(0);
   if(!timing)AU.musicStart(w.root);else AU.mus.root=w.root;
@@ -981,12 +1018,12 @@ function stopGame(){if(G){G.run=false;G.stopped=true}cancelAnimationFrame(raf);A
 function freeze(){if(!G||!G.run||G.ending)return false;G.run=false;cancelAnimationFrame(raf);G.pausedAt=performance.now();return true}
 function unfreeze(){if(!G||G.run||G.ending||G.stopped||$('#d-pause').classList.contains('on')||$('#d-rotate').classList.contains('on'))return;const d=performance.now()-(G.pausedAt||performance.now());G.lockUntil+=d;G.pauseUntil+=d;G.slowUntil+=d;if(G.cnt)G.cnt.T+=d;G.last=0;G.run=true;raf=requestAnimationFrame(frame)}
 let rotOK=false;
-function checkRotate(){const d=$('#d-rotate'),need=cur==='s-game'&&G&&!G.stopped&&innerHeight>innerWidth&&!rotOK;if(need&&!d.classList.contains('on')){freeze();d.classList.add('on')}else if(!need&&d.classList.contains('on')){d.classList.remove('on');unfreeze()}}
+function checkRotate(){const d=$('#d-rotate'),need=cur==='s-game'&&G&&!G.stopped&&innerHeight>innerWidth&&!rotOK&&!portraitPhone();if(need&&!d.classList.contains('on')){freeze();d.classList.add('on')}else if(!need&&d.classList.contains('on')){d.classList.remove('on');unfreeze()}}
 $('#b-rot-anyway').addEventListener('click',()=>{rotOK=true;checkRotate()});
 $('#b-pause').addEventListener('click',()=>pause());
 function pause(){if(!freeze())return;$('#d-pause').classList.add('on');$('#b-resume').focus()}
 $('#b-resume').addEventListener('click',()=>{$('#d-pause').classList.remove('on');unfreeze()});
-$('#b-sound').addEventListener('click',soundRestart);$('#o-sound').addEventListener('click',soundRestart);
+$('#b-sound').addEventListener('click',soundRestart);$('#b-full').hidden=!FSOK;$('#b-full').addEventListener('click',()=>goFull(!isFull()));$('#o-sound').addEventListener('click',soundRestart);
 $('#b-restart').addEventListener('click',()=>{$('#d-pause').classList.remove('on');const L=G.L;stopGame();startLevel(L)});
 $('#b-quit').addEventListener('click',()=>{$('#d-pause').classList.remove('on');const L=G.L;if(L.kind==='train'&&G.hits+G.miss>0){end(true,true);return}stopGame();show(L.kind==='train'?'s-train':'s-map')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur==='s-game')pause()});
@@ -1119,7 +1156,7 @@ $$('input[name=sm]').forEach(r=>r.addEventListener('change',renderScores));
 
 /* ---------- News: Markdown-Dateien news.md und kurzerklärt.md ---------- */
 // Eingebettete Fassung (Stand des Builds); über einen Webserver wird die Datei im Ordner frisch gelesen.
-const DOCS={"news.md": "# Neuigkeiten\n\nHier steht, was sich in Clef Quest verändert hat. Die neuesten Änderungen stehen oben.\n\n## Version 0.1.11 · 14.12.2026\n\n- **Sonnengipfel:** Die Welt in G-Dur und e-Moll hat einen neuen Namen. Deine Sterne und Level bleiben erhalten.\n- **Ton kommt zurück:** Setzt der Ton aus, etwa nach einem Anruf oder wenn du kurz in einer anderen App warst, startet das Spiel ihn beim nächsten Tippen selbst wieder. Hilft das nicht, gibt es im Pausenmenü und unter Einstellungen den Knopf **Ton neu starten**.\n\n## Version 0.1.10 · 14.12.2026\n\n- **Dein Fortschritt:** Hier auf der News-Seite gibt es einen neuen Reiter mit deinem Abenteuer-Logbuch. Dort siehst du deinen Schatz an Gesamtpunkten, deinen Schlüssel-Rang, deine Reise durch die Welten, deine Lernkurve, deine Notenkarte und deine Trophäen.\n- Im Training heißt die Karte jetzt **Bonus-Quest**. Gibt es gerade nichts zu üben, steht dort „Keine Bonus-Quest verfügbar“.\n\n## Version 0.1.9 · 14.12.2026\n\n![Nach einem verlorenen Leben zählt dich das Spiel wieder ein.](bilder/einzaehlen.jpg)\n\n- **Einzählen:** Verlierst du ein Leben, hält das Spiel kurz an und zählt dich ein: 1, 2, 3, 4 – zum Sehen und Hören. Dann geht es im Takt weiter.\n- **Ohne Tastenbeschriftung ab Level 10:** Ab Level 10 stehen keine Tonnamen mehr auf den Tasten. Du kannst sie in den Einstellungen wieder einschalten. Nach 5 Spielen gehen sie wieder aus.\n- **Neuer Standard-Beat** für den Beat-Modus: mit durchlaufender Hi-Hat, Clap und einem neuen Bassdrum-Muster.\n- **Schmalere Zonen:** Die Zonen im Beat-Modus sind nur noch halb so breit.\n- **Goldnote** zählt jetzt 2-fach, der **Früh-Bonus** bringt bis zu 8 Extrapunkte.\n- **Zeitlupe:** Sie dauert 2 Takte. Triffst du in dieser Zeit eine zweite Zeitlupe, gibt es 2 Takte mit halbem Tempo.\n\n## Version 0.1.8 · 14.12.2026\n\n![Im Beat-Modus läuft ein Rhythmus mit. In den Zonen 1 und 2 gibt es doppelte Punkte.](bilder/beat-modus.jpg)\n\n- **News!** Auf dieser Seite findest du ab jetzt alle Neuigkeiten. Unter **Kurz erklärt** steht, wie das Spiel funktioniert.\n- **Beat-Modus:** Der Takt-Modus heißt jetzt Beat-Modus. Triffst du Noten exakt im Beat, bekommst du 1,5-fache Punkte. In einer der beiden Zonen gibt es doppelte Punkte.\n- **Genauer treffen:** Der Bereich, der als „im Beat“ zählt, ist nur noch halb so groß.\n- **Bonus-Quest:** Das Fehler-Training heißt jetzt Bonus-Quest. Sie startet, sobald du einen Ton mindestens 5-mal verwechselt oder verpasst hast. Sonst steht dort „Keine Bonus-Quest“.\n- **Training in vier Tempos:** Langsam (70 BPM), Mittel (90), Schnell (120) und neu Extra schnell (143). Die Bonus-Quest läuft mit 80 BPM.\n- Bei einem geschafften Level steht in der Auswertung nicht mehr „30 von 30“.\n\n## Version 0.1.7 · 14.12.2026\n\n![Im freien Training wählst du Tonumfang, Tonart und Tempo.](bilder/training.jpg)\n\n- **Neue Tonarten im Training:** D-Dur/h-Moll, B-Dur/g-Moll, A-Dur/fis-Moll und Es-Dur/c-Moll.\n- **Tempo im Blick:** Oben rechts im Spiel siehst du das aktuelle Tempo. In der Zeitlupe wird es kleiner.\n- **Im Beat:** Triffst du eine Note auf dem Schlag und war schon die Note davor im Beat, zählt sie 1,5-fach. Ein grüner Ring zeigt dir das.\n- **Fehler loswerden:** Jede richtig benannte Note in der Bonus-Quest zieht einen Fehler ab.\n- Die Levelkarte markiert immer dein höchstes offenes Level.\n\n## Davor\n\n> Clef Quest wächst Schritt für Schritt. Das gab es schon vorher:\n\n- Das Burgtor bekommt Risse, wenn eine Note durchkommt. Die Herznote repariert es.\n- Der Notenschlüssel im Tor füllt sich grün mit den Sternen, die du in einer Welt gesammelt hast.\n- Bonusnoten: Goldnote, Herznote und Zeitlupe. Du kannst sie in den Einstellungen einzeln ausschalten.\n- Ein eigener Drumloop: Im Drum-Sequenzer unter Einstellungen baust du dir deinen Rhythmus für den Beat-Modus.\n- Clef Quest läuft auf Tablet, Handy und Laptop mit derselben Spielfläche.\n", "kurzerklärt.md": "# Kurz erklärt\n\nClef Quest ist ein Spiel zum Notenlesen. Zaubernoten fliegen über die Notenzeile auf dein Burgtor zu. Lies jede Note und benenne sie, bevor sie das Tor erreicht.\n\n## So spielst du\n\n![Die Noten fliegen von rechts nach links auf das Burgtor zu. Unten ist die Klaviatur.](bilder/spiel.jpg)\n\n1. Die Noten kommen von rechts und fliegen nach links zum Tor.\n2. Tippe auf der Klaviatur die passende Taste. Welche Oktave du nimmst, ist egal. Am Anfang stehen die Tonnamen auf den Tasten. Ab Level 10 spielst du ohne Beschriftung. Du kannst sie in den Einstellungen wieder einschalten, dann bleibt sie 5 Spiele lang an.\n3. Richtig benannt, zerplatzt die Note und du bekommst Punkte.\n4. Tippst du falsch, ist die Eingabe kurz gesperrt. Die Note fliegt weiter, du kannst es noch einmal versuchen.\n5. Erreicht eine Note das Tor, bekommt es einen Riss und du verlierst ein Leben. Du hast 3 Leben pro Level.\n6. Nach einem verlorenen Leben hält das Spiel kurz an und zählt dich wieder ein: **1, 2, 3, 4**. Dann geht es im Takt weiter.\n\nMit dem Pause-Knopf oben links hältst du das Spiel an. Halte dein Gerät quer.\n\n### Mit Tonnamen spielen\n\n![Bei den Tonnamen wischst du für ♯ nach oben und für ♭ nach unten.](bilder/tonnamen.jpg)\n\nUnter **Einstellungen › Eingabe** kannst du statt der Klaviatur **Tonnamen** wählen. Tippe auf den Stammton. Für ein ♯ wischst du auf dem Knopf nach oben (aus f wird fis), für ein ♭ nach unten (aus e wird es).\n\n## Punkte und Sterne\n\n| Was | Punkte |\n|---|---|\n| Note richtig benannt | 10 |\n| Früh-Bonus: je weiter rechts du triffst | bis zu 8 extra |\n| Goldnote | alles 2-fach |\n\n- ⭐ **1 Stern:** Du hast das Level geschafft.\n- ⭐⭐ **2 Sterne:** Du hast höchstens ein Leben verloren.\n- ⭐⭐⭐ **3 Sterne:** Du hast kein Leben verloren und früh gelesen (mindestens 40 % des möglichen Früh-Bonus).\n\n## Levelkarte und Welten\n\n![Auf der Levelkarte siehst du deine Sterne. Das leuchtende Level ist dein nächstes.](bilder/levelkarte.jpg)\n\n- Es gibt drei Welten: **Stilles Tal** (C-Dur/a-Moll), **Sonnengipfel** (G-Dur/e-Moll) und **Nebelmoor** (F-Dur/d-Moll).\n- Die nächste Welt öffnet sich, sobald du in der Welt davor **30 Sterne** gesammelt hast.\n- Jede Welt hat Abschnitte. Jeder Abschnitt bringt neue Töne und wird Level für Level schneller.\n- **Sprungtor:** Damit springst du direkt in einen späteren Abschnitt. Es fragt 20 Noten aus den Abschnitten davor ab. Verlierst du dabei höchstens ein Leben, ist der Abschnitt offen.\n- Der Notenschlüssel im Tor füllt sich grün mit den Sternen, die du in dieser Welt schon hast.\n\n## Vor jedem Level\n\n![Die Vorschaukarte zeigt alle Töne des Levels. Neue Töne sind grün und benannt.](bilder/vorschau.jpg)\n\nVor jedem Level siehst du eine Vorschaukarte. Sie zeigt alle Töne des Levels als ganze Noten. Neue Töne sind grün und darunter benannt. Die Punkte auf der Klaviatur zeigen, welche Tasten du brauchst. Mit **Los geht’s** startest du.\n\n## Bonusnoten\n\n![Die Bonusnoten und was sie bewirken](bilder/bonusnoten.jpg)\n\n- **Goldnote:** zählt 2-fach.\n- **Herznote:** gibt dir ein verlorenes Leben zurück und repariert das Tor ein Stück.\n- **Zeitlupe:** Für 2 Takte fliegen die Noten ein Viertel langsamer. Triffst du in dieser Zeit noch eine Zeitlupe, laufen die nächsten 2 Takte nur mit halbem Tempo.\n\nUnter **Einstellungen › Bonusnoten** kannst du jede Bonusnote einzeln ausschalten.\n\n## Beat-Modus\n\n![Im Beat-Modus läuft ein Rhythmus mit. Die Noten erreichen die Zonen 1 und 2 genau auf dem Schlag.](bilder/beat-modus.jpg)\n\nIm Beat-Modus läuft ein Rhythmus mit. Du schaltest ihn auf der Vorschaukarte oder in den Einstellungen ein.\n\n- Triffst du eine Note in **Zone 1 oder Zone 2**, gibt es **doppelte Punkte** und ein kleines Feuerwerk.\n- Triffst du Noten **exakt im Beat**, gibt es **1,5-fache Punkte**. Das zählt, wenn schon die Note davor im Beat war. Ein grüner Ring zeigt dir den Treffer.\n- Für 3 Sterne musst du im Beat-Modus mindestens 40 % der Noten in einer Zone treffen.\n- Den Rhythmus kannst du im **Drum-Sequenzer** unter Einstellungen selbst bauen.\n\n## Training\n\n- **Freies Training:** Du wählst den tiefsten und höchsten Ton, die Tonart, das Tempo und wie viele Noten kommen. Es gibt keine Leben und keine Sterne.\n- **Bonus-Quest:** Sie übt die Töne, die du mindestens 5-mal verwechselt oder verpasst hast. Jede richtige Note zieht einen Fehler ab. Hast du keinen Ton mehr mit 5 Fehlern, gibt es keine Bonus-Quest.\n\n## Dein Fortschritt\n\nUnter **News! › Dein Fortschritt** findest du dein Abenteuer-Logbuch:\n\n- **Dein Schatz:** alle Punkte, die du je gesammelt hast, und dein Rang vom Holzschlüssel bis zum Zauberschlüssel.\n- **Deine Reise:** Sterne und geschaffte Level in jeder Welt und dein nächstes Ziel.\n- **Deine Lernkurve:** wie viele Noten du in deinen letzten Spielen getroffen hast.\n- **Deine Notenkarte:** welche Töne du schon sicher liest und welche du noch üben solltest.\n- **Deine Trophäen:** besondere Erfolge, die du freischalten kannst.\n\n## Gut zu wissen\n\n- Die **Bestenliste** zeigt deine zehn besten Level-Ergebnisse, getrennt nach Klaviatur und Tonnamen, mit und ohne Beat-Modus.\n- Dein Fortschritt bleibt in diesem Browser auf diesem Gerät. Du brauchst kein Konto.\n- Clef Quest ist ein Projekt von Matthias Krebs. Den Quelltext findest du auf [GitHub](https://github.com/matzerak/clefquest).\n"};
+const DOCS={"news.md": "# Neuigkeiten\n\nHier steht, was sich in Clef Quest verändert hat. Die neuesten Änderungen stehen oben.\n\n## Version 0.1.15 · 14.12.2026\n\n- **Startbildschirm quer:** Auf dem Handy im Querformat passt der Startbildschirm jetzt ganz auf eine Seite, alle Knöpfe stehen in einer Reihe.\n\n## Version 0.1.14 · 14.12.2026\n\n- **Eine Oktave, große Tasten:** Die Klaviatur zeigt jetzt nur noch c bis h, dafür mit breiten Tasten. Welche Oktave du drückst, war ja schon immer egal.\n- **Handy quer:** Die Notenzeile ist länger und nutzt die ganze Breite.\n- **Handy hochkant:** Noten und Burgtor sind etwas kleiner, die Notenzeile dafür länger.\n\n## Version 0.1.13 · 14.12.2026\n\n- **Hochformat auf dem Handy:** Halte dein Handy, wie du willst. Hochkant bekommst du größere Noten und eine Klaviatur mit einer Oktave und großen Tasten.\n- **Querformat auf dem Handy:** Pause, Leben und Punkte stehen jetzt links an der Seite. So wird die Notenzeile größer.\n- **Tipp fürs iPhone:** Tippe in Safari auf Teilen › „Zum Home-Bildschirm“. Dann spielst du Clef Quest ohne Browserleisten.\n\n## Version 0.1.12 · 14.12.2026\n\n- **Besser auf dem Handy:** Im Querformat scrollt jetzt die ganze Seite mit, auch die Kopfzeile. So siehst du mehr von der Levelkarte, den Einstellungen und allen anderen Seiten.\n- Die Auswahl der Notenschlüssel steht auf der Levelkarte jetzt ganz unten.\n- Im Drum-Sequenzer sind die Namen der Instrumente auf kleinen Bildschirmen vollständig zu lesen.\n\n## Version 0.1.11 · 14.12.2026\n\n- **Sonnengipfel:** Die Welt in G-Dur und e-Moll hat einen neuen Namen. Deine Sterne und Level bleiben erhalten.\n- **Ton kommt zurück:** Setzt der Ton aus, etwa nach einem Anruf oder wenn du kurz in einer anderen App warst, startet das Spiel ihn beim nächsten Tippen selbst wieder. Hilft das nicht, gibt es im Pausenmenü und unter Einstellungen den Knopf **Ton neu starten**.\n\n## Version 0.1.10 · 14.12.2026\n\n- **Dein Fortschritt:** Hier auf der News-Seite gibt es einen neuen Reiter mit deinem Abenteuer-Logbuch. Dort siehst du deinen Schatz an Gesamtpunkten, deinen Schlüssel-Rang, deine Reise durch die Welten, deine Lernkurve, deine Notenkarte und deine Trophäen.\n- Im Training heißt die Karte jetzt **Bonus-Quest**. Gibt es gerade nichts zu üben, steht dort „Keine Bonus-Quest verfügbar“.\n\n## Version 0.1.9 · 14.12.2026\n\n![Nach einem verlorenen Leben zählt dich das Spiel wieder ein.](bilder/einzaehlen.jpg)\n\n- **Einzählen:** Verlierst du ein Leben, hält das Spiel kurz an und zählt dich ein: 1, 2, 3, 4 – zum Sehen und Hören. Dann geht es im Takt weiter.\n- **Ohne Tastenbeschriftung ab Level 10:** Ab Level 10 stehen keine Tonnamen mehr auf den Tasten. Du kannst sie in den Einstellungen wieder einschalten. Nach 5 Spielen gehen sie wieder aus.\n- **Neuer Standard-Beat** für den Beat-Modus: mit durchlaufender Hi-Hat, Clap und einem neuen Bassdrum-Muster.\n- **Schmalere Zonen:** Die Zonen im Beat-Modus sind nur noch halb so breit.\n- **Goldnote** zählt jetzt 2-fach, der **Früh-Bonus** bringt bis zu 8 Extrapunkte.\n- **Zeitlupe:** Sie dauert 2 Takte. Triffst du in dieser Zeit eine zweite Zeitlupe, gibt es 2 Takte mit halbem Tempo.\n\n## Version 0.1.8 · 14.12.2026\n\n![Im Beat-Modus läuft ein Rhythmus mit. In den Zonen 1 und 2 gibt es doppelte Punkte.](bilder/beat-modus.jpg)\n\n- **News!** Auf dieser Seite findest du ab jetzt alle Neuigkeiten. Unter **Kurz erklärt** steht, wie das Spiel funktioniert.\n- **Beat-Modus:** Der Takt-Modus heißt jetzt Beat-Modus. Triffst du Noten exakt im Beat, bekommst du 1,5-fache Punkte. In einer der beiden Zonen gibt es doppelte Punkte.\n- **Genauer treffen:** Der Bereich, der als „im Beat“ zählt, ist nur noch halb so groß.\n- **Bonus-Quest:** Das Fehler-Training heißt jetzt Bonus-Quest. Sie startet, sobald du einen Ton mindestens 5-mal verwechselt oder verpasst hast. Sonst steht dort „Keine Bonus-Quest“.\n- **Training in vier Tempos:** Langsam (70 BPM), Mittel (90), Schnell (120) und neu Extra schnell (143). Die Bonus-Quest läuft mit 80 BPM.\n- Bei einem geschafften Level steht in der Auswertung nicht mehr „30 von 30“.\n\n## Version 0.1.7 · 14.12.2026\n\n![Im freien Training wählst du Tonumfang, Tonart und Tempo.](bilder/training.jpg)\n\n- **Neue Tonarten im Training:** D-Dur/h-Moll, B-Dur/g-Moll, A-Dur/fis-Moll und Es-Dur/c-Moll.\n- **Tempo im Blick:** Oben rechts im Spiel siehst du das aktuelle Tempo. In der Zeitlupe wird es kleiner.\n- **Im Beat:** Triffst du eine Note auf dem Schlag und war schon die Note davor im Beat, zählt sie 1,5-fach. Ein grüner Ring zeigt dir das.\n- **Fehler loswerden:** Jede richtig benannte Note in der Bonus-Quest zieht einen Fehler ab.\n- Die Levelkarte markiert immer dein höchstes offenes Level.\n\n## Davor\n\n> Clef Quest wächst Schritt für Schritt. Das gab es schon vorher:\n\n- Das Burgtor bekommt Risse, wenn eine Note durchkommt. Die Herznote repariert es.\n- Der Notenschlüssel im Tor füllt sich grün mit den Sternen, die du in einer Welt gesammelt hast.\n- Bonusnoten: Goldnote, Herznote und Zeitlupe. Du kannst sie in den Einstellungen einzeln ausschalten.\n- Ein eigener Drumloop: Im Drum-Sequenzer unter Einstellungen baust du dir deinen Rhythmus für den Beat-Modus.\n- Clef Quest läuft auf Tablet, Handy und Laptop mit derselben Spielfläche.\n", "kurzerklärt.md": "# Kurz erklärt\n\nClef Quest ist ein Spiel zum Notenlesen. Zaubernoten fliegen über die Notenzeile auf dein Burgtor zu. Lies jede Note und benenne sie, bevor sie das Tor erreicht.\n\n## So spielst du\n\n![Die Noten fliegen von rechts nach links auf das Burgtor zu. Unten ist die Klaviatur.](bilder/spiel.jpg)\n\n1. Die Noten kommen von rechts und fliegen nach links zum Tor.\n2. Tippe auf der Klaviatur die passende Taste. Die Klaviatur zeigt eine Oktave von c bis h; ob die Note hoch oder tief steht, ist für die Taste egal. Am Anfang stehen die Tonnamen auf den Tasten. Ab Level 10 spielst du ohne Beschriftung. Du kannst sie in den Einstellungen wieder einschalten, dann bleibt sie 5 Spiele lang an.\n3. Richtig benannt, zerplatzt die Note und du bekommst Punkte.\n4. Tippst du falsch, ist die Eingabe kurz gesperrt. Die Note fliegt weiter, du kannst es noch einmal versuchen.\n5. Erreicht eine Note das Tor, bekommt es einen Riss und du verlierst ein Leben. Du hast 3 Leben pro Level.\n6. Nach einem verlorenen Leben hält das Spiel kurz an und zählt dich wieder ein: **1, 2, 3, 4**. Dann geht es im Takt weiter.\n\nMit dem Pause-Knopf oben links hältst du das Spiel an. Halte dein Gerät quer.\n\n### Mit Tonnamen spielen\n\n![Bei den Tonnamen wischst du für ♯ nach oben und für ♭ nach unten.](bilder/tonnamen.jpg)\n\nUnter **Einstellungen › Eingabe** kannst du statt der Klaviatur **Tonnamen** wählen. Tippe auf den Stammton. Für ein ♯ wischst du auf dem Knopf nach oben (aus f wird fis), für ein ♭ nach unten (aus e wird es).\n\n## Punkte und Sterne\n\n| Was | Punkte |\n|---|---|\n| Note richtig benannt | 10 |\n| Früh-Bonus: je weiter rechts du triffst | bis zu 8 extra |\n| Goldnote | alles 2-fach |\n\n- ⭐ **1 Stern:** Du hast das Level geschafft.\n- ⭐⭐ **2 Sterne:** Du hast höchstens ein Leben verloren.\n- ⭐⭐⭐ **3 Sterne:** Du hast kein Leben verloren und früh gelesen (mindestens 40 % des möglichen Früh-Bonus).\n\n## Levelkarte und Welten\n\n![Auf der Levelkarte siehst du deine Sterne. Das leuchtende Level ist dein nächstes.](bilder/levelkarte.jpg)\n\n- Es gibt drei Welten: **Stilles Tal** (C-Dur/a-Moll), **Sonnengipfel** (G-Dur/e-Moll) und **Nebelmoor** (F-Dur/d-Moll).\n- Die nächste Welt öffnet sich, sobald du in der Welt davor **30 Sterne** gesammelt hast.\n- Jede Welt hat Abschnitte. Jeder Abschnitt bringt neue Töne und wird Level für Level schneller.\n- **Sprungtor:** Damit springst du direkt in einen späteren Abschnitt. Es fragt 20 Noten aus den Abschnitten davor ab. Verlierst du dabei höchstens ein Leben, ist der Abschnitt offen.\n- Der Notenschlüssel im Tor füllt sich grün mit den Sternen, die du in dieser Welt schon hast.\n\n## Vor jedem Level\n\n![Die Vorschaukarte zeigt alle Töne des Levels. Neue Töne sind grün und benannt.](bilder/vorschau.jpg)\n\nVor jedem Level siehst du eine Vorschaukarte. Sie zeigt alle Töne des Levels als ganze Noten. Neue Töne sind grün und darunter benannt. Die Punkte auf der Klaviatur zeigen, welche Tasten du brauchst. Mit **Los geht’s** startest du.\n\n## Bonusnoten\n\n![Die Bonusnoten und was sie bewirken](bilder/bonusnoten.jpg)\n\n- **Goldnote:** zählt 2-fach.\n- **Herznote:** gibt dir ein verlorenes Leben zurück und repariert das Tor ein Stück.\n- **Zeitlupe:** Für 2 Takte fliegen die Noten ein Viertel langsamer. Triffst du in dieser Zeit noch eine Zeitlupe, laufen die nächsten 2 Takte nur mit halbem Tempo.\n\nUnter **Einstellungen › Bonusnoten** kannst du jede Bonusnote einzeln ausschalten.\n\n## Beat-Modus\n\n![Im Beat-Modus läuft ein Rhythmus mit. Die Noten erreichen die Zonen 1 und 2 genau auf dem Schlag.](bilder/beat-modus.jpg)\n\nIm Beat-Modus läuft ein Rhythmus mit. Du schaltest ihn auf der Vorschaukarte oder in den Einstellungen ein.\n\n- Triffst du eine Note in **Zone 1 oder Zone 2**, gibt es **doppelte Punkte** und ein kleines Feuerwerk.\n- Triffst du Noten **exakt im Beat**, gibt es **1,5-fache Punkte**. Das zählt, wenn schon die Note davor im Beat war. Ein grüner Ring zeigt dir den Treffer.\n- Für 3 Sterne musst du im Beat-Modus mindestens 40 % der Noten in einer Zone treffen.\n- Den Rhythmus kannst du im **Drum-Sequenzer** unter Einstellungen selbst bauen.\n\n## Training\n\n- **Freies Training:** Du wählst den tiefsten und höchsten Ton, die Tonart, das Tempo und wie viele Noten kommen. Es gibt keine Leben und keine Sterne.\n- **Bonus-Quest:** Sie übt die Töne, die du mindestens 5-mal verwechselt oder verpasst hast. Jede richtige Note zieht einen Fehler ab. Hast du keinen Ton mehr mit 5 Fehlern, gibt es keine Bonus-Quest.\n\n## Dein Fortschritt\n\nUnter **News! › Dein Fortschritt** findest du dein Abenteuer-Logbuch:\n\n- **Dein Schatz:** alle Punkte, die du je gesammelt hast, und dein Rang vom Holzschlüssel bis zum Zauberschlüssel.\n- **Deine Reise:** Sterne und geschaffte Level in jeder Welt und dein nächstes Ziel.\n- **Deine Lernkurve:** wie viele Noten du in deinen letzten Spielen getroffen hast.\n- **Deine Notenkarte:** welche Töne du schon sicher liest und welche du noch üben solltest.\n- **Deine Trophäen:** besondere Erfolge, die du freischalten kannst.\n\n## Gut zu wissen\n\n- **Auf dem Handy** kannst du quer oder hochkant spielen. Hochkant hat die Klaviatur besonders große Tasten. Am meisten Platz hast du, wenn du Clef Quest über Teilen › „Zum Home-Bildschirm“ wie eine App öffnest.\n\n- Die **Bestenliste** zeigt deine zehn besten Level-Ergebnisse, getrennt nach Klaviatur und Tonnamen, mit und ohne Beat-Modus.\n- Dein Fortschritt bleibt in diesem Browser auf diesem Gerät. Du brauchst kein Konto.\n- Clef Quest ist ein Projekt von Matthias Krebs. Den Quelltext findest du auf [GitHub](https://github.com/matzerak/clefquest).\n"};
 const docText={};
 async function loadDoc(f){if(/^https?:$/.test(location.protocol)){try{const r=await fetch(encodeURI(f),{cache:'no-store'});if(r.ok){docText[f]=await r.text();return docText[f]}}catch(e){}}return docText[f]??DOCS[f]??''}
 const mdEsc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1172,7 +1209,7 @@ async function renderNews(){const prog=S.ui.newsTab==='progress',f=S.ui.newsTab=
   const box=$('#nw-body'),req=++newsReq,shown=docText[f]??DOCS[f]??'';box.innerHTML=mdBlocks(shown);
   const t=await loadDoc(f);if(req!==newsReq)return;if(t!==shown)box.innerHTML=mdBlocks(t);
   if(f==='news.md'){newsHash=hashStr(t);S.ui.newsSeen=newsHash;save();newsDot()}}
-$$('#nw-tabs input').forEach(r=>r.addEventListener('change',()=>{S.ui.newsTab=r.value;save();$('#s-news .scroll').scrollTop=0;renderNews()}));
+$$('#nw-tabs input').forEach(r=>r.addEventListener('change',()=>{S.ui.newsTab=r.value;save();$('#s-news .scroll').scrollTop=0;$('#s-news').scrollTop=0;renderNews()}));
 
 /* ---------- Dein Fortschritt ---------- */
 // Ränge nach Gesamtpunkten: Clef heißt Schlüssel, also sammelt man Schlüssel
@@ -1294,7 +1331,7 @@ let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()
   if(cur==='s-start')demo.redraw();
   if(cur==='s-intro'&&introL)openIntro(introL);
   if(cur==='s-news'&&S.ui.newsTab==='progress')renderProgress();
-  if(cur==='s-game'){fit();checkRotate()}
+  if(cur==='s-game'){if(applyLayout())relayoutGame();fit();checkRotate()}
 },120)});
 window.visualViewport&&visualViewport.addEventListener('resize',()=>{if(cur==='s-game')fit()});
 

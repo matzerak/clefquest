@@ -4,7 +4,7 @@ Clef Quest ist ein Browserspiel, mit dem Schüler*innen Noten im Violinschlüsse
 
 ![Clef Quest](Clef_Quest_Screenshot.jpeg)
 
-Stand: Version 0.1.11, Ausbaustufe 1 (Gastmodus ohne Anmeldung), 14.12.2026 
+Stand: Version 0.1.15, Ausbaustufe 1 (Gastmodus ohne Anmeldung), 14.12.2026 · alle Versionen und Änderungen: [versionen.md](versionen.md)
 
 Clef Quest ist kostenlos und ein Open-Source-Projekt von Matthias Krebs. Der Quelltext findet sich auf [GitHub](https://github.com/matzerak/clefquest).
 
@@ -132,7 +132,7 @@ Im Hauptverzeichnis befinden sich md-Dateien, die leicht angepasst werden könne
 python3 -m http.server 8000
 ```
 
-und in Safari `http://<IP des Macs>:8000/app11/` öffnen.
+und in Safari `http://<IP des Macs>:8000/app15/` öffnen.
 
 ---
 
